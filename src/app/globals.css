@@ -1,0 +1,228 @@
+@import "tailwindcss";
+
+/* ───────────────────────────────────────────────────────────
+   DataForge design tokens
+   Colours: DataForge brand guide (PDF, section A)
+   Type + feel: small, tight, quiet UI with big display headlines
+   ─────────────────────────────────────────────────────────── */
+@theme {
+  --color-navy: #0b1f3a;
+  --color-navy-800: #12294a;
+  --color-navy-700: #1a355d;
+  --color-orange: #f26b21;
+  --color-orange-600: #db5a14;
+  --color-orange-50: #fff4ec;
+  --color-teal: #0e9aa7;
+  --color-teal-dark: #0a7c86;
+  --color-teal-light: #5fd3dc;
+  --color-royal: #2f6fde;
+  --color-ice: #e8f5f7;
+  --color-mist: #f3f5f9;
+  --color-ink: #1f2937;
+  --color-slate: #475569;
+  --color-muted: #6b7686;
+  --color-line: #e6e9ef;
+  --color-line-soft: #eef0f4;
+  --color-canvas: #fbfcfd;
+
+  --color-success: #16a34a;
+  --color-warning: #f5a524;
+  --color-error: #dc2626;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-inter-tight), var(--font-inter), ui-sans-serif, sans-serif;
+  --font-serif: var(--font-instrument-serif), ui-serif, Georgia, serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+
+  --text-2xs: 0.6875rem; /* 11px */
+  --text-2xs--line-height: 1rem;
+
+  --animate-marquee: marquee 40s linear infinite;
+  --animate-fade-up: fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.6;
+    font-feature-settings: "cv11", "ss01";
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--color-orange) 22%, transparent);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-teal);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+}
+
+@layer components {
+  /* Display headline: tight grotesk */
+  .display {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.045em;
+    line-height: 1;
+    color: var(--color-navy);
+  }
+  /* The italic serif accent word */
+  .accent {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    color: var(--color-orange);
+  }
+  .eyebrow {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+  .container-x {
+    width: 100%;
+    max-width: 1200px;
+    margin-inline: auto;
+    padding-inline: 24px;
+  }
+  .hairline {
+    border-color: var(--color-line);
+  }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 40px;
+    padding-inline: 20px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 500;
+    white-space: nowrap;
+    transition: background-color 0.2s, color 0.2s, border-color 0.2s, transform 0.15s, box-shadow 0.2s;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn-lg { height: 48px; padding-inline: 28px; font-size: 14px; }
+  /* Brand guide: on Forge Orange use Navy text */
+  .btn-primary { background: var(--color-orange); color: var(--color-navy); font-weight: 600; }
+  .btn-primary:hover { background: var(--color-orange-600); box-shadow: 0 8px 24px -8px rgb(242 107 33 / 0.55); }
+  .btn-dark { background: var(--color-navy); color: #fff; }
+  .btn-dark:hover { background: var(--color-navy-700); }
+  .btn-outline { border: 1px solid var(--color-line); background: #fff; color: var(--color-navy); }
+  .btn-outline:hover { border-color: var(--color-navy); }
+  .btn-teal { background: var(--color-teal); color: #fff; font-weight: 600; }
+  .btn-teal:hover { background: var(--color-teal-dark); }
+  .btn-ghost { color: var(--color-navy); padding-inline: 12px; }
+  .btn-ghost:hover { color: var(--color-orange-600); }
+
+  /* Form controls */
+  .field-label {
+    display: block;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--color-navy);
+    margin-bottom: 6px;
+  }
+  .field {
+    width: 100%;
+    height: 40px;
+    border-radius: 10px;
+    border: 1px solid var(--color-line);
+    background: #fff;
+    padding-inline: 12px;
+    font-size: 13px;
+    color: var(--color-ink);
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  textarea.field { height: auto; padding-block: 10px; line-height: 1.5; }
+  .field::placeholder { color: #9aa3b0; }
+  .field:focus {
+    outline: none;
+    border-color: var(--color-teal);
+    box-shadow: 0 0 0 3px rgb(14 154 167 / 0.12);
+  }
+
+  .card {
+    background: #fff;
+    border: 1px solid var(--color-line);
+    border-radius: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.pixel-twinkle {
+  animation: twinkle 6s ease-in-out infinite;
+}
+@keyframes twinkle {
+  0%, 100% { opacity: 0.05; }
+  50% { opacity: 0.32; }
+}
+
+/* Marquee fade at both ends */
+.mask-fade-x {
+  mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+}
+
+/* Range slider (forge section) */
+.forge-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(to right, var(--color-teal) var(--fill, 0%), var(--color-line) var(--fill, 0%));
+  cursor: pointer;
+}
+.forge-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: var(--color-teal);
+  border: 4px solid #fff;
+  box-shadow: 0 0 0 1px var(--color-line), 0 4px 12px -2px rgb(14 154 167 / 0.5);
+}
+.forge-range::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: var(--color-teal);
+  border: 4px solid #fff;
+  box-shadow: 0 0 0 1px var(--color-line), 0 4px 12px -2px rgb(14 154 167 / 0.5);
+}
+
+/* Printing (certificates): only the page content */
+@media print {
+  @page { size: A4 landscape; margin: 0; }
+  body { background: #fff !important; }
+  aside, header, nav, .print\:hidden, button[aria-label="Open navigation"] { display: none !important; }
+  main { padding: 0 !important; }
+  .certificate { max-width: none !important; width: 100vw !important; height: 100vh !important; aspect-ratio: auto !important; }
+}
